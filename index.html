@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#082521">
+<title>Woodland Desk</title>
+<link rel="stylesheet" href="style.css">
+<script src="local-conditions.js" defer></script>
+<script src="scene.js" defer></script>
+<script src="music.js" defer></script>
+</head>
+<body>
+<main id="clearing" aria-label="Interactive woodland workspace">
+  <div class="view">
+    <div class="scene" id="scene">
+      <img class="wide-image" src="forest.jpg" alt="" draggable="false">
+      <img class="seated-image" src="seated.webp" alt="" draggable="false">
+      <img class="night-lamp night-lamp-wide" src="forest.jpg" alt="" draggable="false">
+      <img class="night-lamp night-lamp-seated" src="seated.webp" alt="" draggable="false">
+      <img class="lamp-off-patch lamp-off-wide" src="lamp-off-wide.webp" alt="" draggable="false">
+      <img class="lamp-off-patch lamp-off-seated" src="lamp-off-seated.webp" alt="" draggable="false">
+      <div class="weather-light" aria-hidden="true"></div>
+      <div class="weather-fog" aria-hidden="true"></div>
+      <div class="weather-particles" aria-hidden="true"></div>
+      <div class="screen" aria-hidden="true"></div>
+      <button id="youtube-launch" type="button" aria-label="Open Music on the monitor" title="Open Music" aria-controls="music" aria-expanded="false">
+        <svg viewBox="0 0 28 28" aria-hidden="true">
+          <rect width="28" height="28" rx="7" fill="#d5f38e"/>
+          <path d="M12 19V9l9-2v10M12 11l9-2" fill="none" stroke="#142715" stroke-width="1.7" stroke-linejoin="round"/>
+          <ellipse cx="9.5" cy="19" rx="2.8" ry="2" fill="#142715"/>
+          <ellipse cx="18.5" cy="17" rx="2.8" ry="2" fill="#142715"/>
+        </svg>
+        <span aria-hidden="true">Music</span>
+      </button>
+      <button class="hotspot monitor" data-control="monitor" aria-label="Monitor" aria-pressed="false"></button>
+      <button class="hotspot lamp" data-control="lamp" aria-label="Desk lamp" aria-pressed="true"></button>
+      <button class="hotspot chair" id="chair" type="button" aria-label="Sit in the chair"></button>
+  <section id="music" aria-labelledby="music-title" hidden>
+    <div class="music-heading">
+      <h2 id="music-title">Music</h2>
+      <button id="music-back" type="button" hidden>Playlists</button>
+      <button id="music-close" type="button" aria-label="Close Music">×</button>
+    </div>
+    <div class="music-picker">
+      <div id="music-choice" role="group" aria-label="Playlists and mixes">
+        <button type="button" data-music="video:cnkbxfQ7lrI"><strong>Indian Hits</strong><small>Bollywood chartbusters</small><span aria-hidden="true">▶</span></button>
+        <button type="button" data-music="queue:MFxNQQ_QnuQ,7CO9TS9N22Q"><strong>Old Hindi Songs</strong><small>Lata and Kishore</small><span aria-hidden="true">▶</span></button>
+        <button type="button" data-music="queue:JGwWNGJdvx8,OPf0YbXqDm0,rYEDA3JcQqw,9bZkp7q19f0,kJQP7kiw5Fk,0KSOMA3QBU0,3JZ_D3ELwOQ,4NRXx6U8ABQ"><strong>International Hits</strong><small>2010s</small><span aria-hidden="true">▶</span></button>
+        <button type="button" data-music="video:8b3fqIBrNW0"><strong>Lofi Girl</strong><small>Beats to Relax / Study To</small><span aria-hidden="true">▶</span></button>
+        <button type="button" data-music="video:BksFGDHtYrk"><strong>Chillhop Essentials</strong><small>Summer 2024</small><span aria-hidden="true">▶</span></button>
+        <button type="button" data-music="video:3E_Im76y2D8"><strong>Cafe Music BGM</strong><small>Cozy Coffee Shop Jazz</small><span aria-hidden="true">▶</span></button>
+        <button type="button" data-music="list:PLfRa9vxqaM6x5h05d7bDyJIRGrKS52tvu"><strong>Swiss Music</strong><small>Jazz playlist</small><span aria-hidden="true">▶</span></button>
+      </div>
+    <form id="music-link">
+      <label for="playlist-url">YouTube playlist link</label>
+      <div class="music-input"><input id="playlist-url" type="url" placeholder="Paste a playlist link" required><button type="submit">Play</button></div>
+    </form>
+    <p id="music-status" role="status" hidden></p>
+    </div>
+    <div id="music-player" hidden></div>
+  </section>
+      <div id="motes" aria-hidden="true"></div>
+    </div>
+  </div>
+  <div class="shade" aria-hidden="true"></div>
+  <svg class="icon-definitions" aria-hidden="true">
+    <symbol id="time-morning" viewBox="0 0 24 24"><path d="M3 17h18M5 21h14M7.5 17a4.5 4.5 0 0 1 9 0M12 5v3M4.5 10l2 2m13-2-2 2m-7-5 1.5-1.5L13.5 7"/></symbol>
+    <symbol id="time-noon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></symbol>
+    <symbol id="time-evening" viewBox="0 0 24 24"><path d="M3 17h18M5 21h14M7.5 17a4.5 4.5 0 0 1 9 0M12 4v5m-2-2 2 2 2-2M4.5 10l2 2m13-2-2 2"/></symbol>
+    <symbol id="time-night" viewBox="0 0 24 24"><path d="M20 15.5A8 8 0 0 1 8.5 4a8.5 8.5 0 1 0 11.5 11.5ZM17 3v5m-2.5-2.5h5"/></symbol>
+    <symbol id="weather-clear" viewBox="0 0 24 24"><use href="#time-noon"/></symbol>
+    <symbol id="weather-cloudy" viewBox="0 0 24 24"><path d="M6.5 17.5h11a3.5 3.5 0 1 0-.7-6.9 5.1 5.1 0 0 0-9.7.9 3 3 0 1 0-.6 6Z"/></symbol>
+    <symbol id="weather-fog" viewBox="0 0 24 24"><path d="M5 12a3 3 0 0 1 2.5-1.5 4.8 4.8 0 0 1 9.2-.5A3.5 3.5 0 0 1 21 12M3 15h18M5 19h14"/></symbol>
+    <symbol id="weather-rain" viewBox="0 0 24 24"><path d="M6.5 14h11a3.5 3.5 0 1 0-.7-6.9 5.1 5.1 0 0 0-9.7.9 3 3 0 1 0-.6 6Zm2 3-1.5 3m6-3-1.5 3m6-3-1.5 3"/></symbol>
+    <symbol id="weather-snow" viewBox="0 0 24 24"><path d="M6.5 13h11a3.5 3.5 0 1 0-.7-6.9 5.1 5.1 0 0 0-9.7.9 3 3 0 1 0-.6 6ZM7 17v.1m10-.1v.1m-5 .4V22m-2.2-2.2h4.4"/></symbol>
+    <symbol id="weather-storm" viewBox="0 0 24 24"><path d="M8 14H6.5a3 3 0 1 1 .6-6 5.1 5.1 0 0 1 9.7-.9 3.5 3.5 0 1 1 .7 6.9H16m-3-3-3 5h4l-3 5"/></symbol>
+  </svg>
+  <header class="toolbar top-tools" aria-label="Scene controls">
+    <button class="icon-control" type="button" data-control="sound" aria-label="Forest sound" title="Forest sound" aria-pressed="false"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="sound-waves" d="M15 9a4 4 0 0 1 0 6m2.5-8.5a7.8 7.8 0 0 1 0 11"/><path class="sound-muted" d="m16 9 5 6m0-6-5 6"/></svg></button>
+    <div class="icon-control select-control">
+      <svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use id="period-icon" href="#time-noon"/></svg><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      <select id="scene-period" aria-label="Time of day" title="Time of day">
+        <option value="morning">Morning</option>
+        <option value="noon">Noon</option>
+        <option value="evening">Evening</option>
+        <option value="night">Night</option>
+      </select>
+    </div>
+    <div class="icon-control select-control">
+      <svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use id="weather-icon" href="#weather-clear"/></svg><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      <select id="scene-weather" aria-label="Weather" title="Weather">
+        <option value="clear">Clear</option>
+        <option value="cloudy">Cloudy</option>
+        <option value="fog">Fog</option>
+        <option value="rain">Rain</option>
+        <option value="snow">Snow</option>
+        <option value="storm">Storm</option>
+      </select>
+    </div>
+    <button class="icon-control" id="fullscreen-toggle" type="button" aria-label="Enter fullscreen" title="Enter fullscreen" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path class="fullscreen-enter" d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/>
+        <path class="fullscreen-exit" d="M4 8h4V4m12 4h-4V4M8 20v-4H4m12 4v-4h4"/>
+      </svg>
+    </button>
+  </header>
+  <footer class="toolbar bottom-tools" aria-label="Desk controls">
+    <button class="icon-control" id="seat-toggle" type="button" aria-label="Take a seat" title="Take a seat" aria-pressed="false"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="seat-icon" d="M7 4h10v10H7zM5 14h14v3H5zm2 3v4m10-4v4"/><g class="stand-icon"><circle cx="12" cy="4.5" r="2"/><path d="M7.5 13l2-4h5l2 4M12 9v6m0 0-3 6m3-6 3 6"/></g></svg></button>
+    <button class="icon-control" type="button" data-control="monitor" aria-label="Monitor" title="Monitor" aria-pressed="false"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v4m-4 0h8"/></svg></button>
+    <button class="icon-control" type="button" data-control="lamp" aria-label="Desk lamp" title="Desk lamp" aria-pressed="true"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21h9m-4 0 2-10-5-7m-1-1-2 2M11 5C8 4 5 5.5 3.5 8l7 4c1.7-2.8 1.8-5.1.5-7Z"/><path class="lamp-rays" d="m4.5 12-1.5 2m4.5.5-.8 2.4"/></svg></button>
+  </footer>
+  <p id="fullscreen-notice" role="status" hidden></p>
+  <p id="seat-notice" role="status" hidden>Sit down to turn on the computer.</p>
+  <p id="mobile-notice" role="status" hidden>For best experience, open on a bigger screen.</p>
+  <p id="status" class="sr-only" role="status"></p>
+</main>
+</body>
+</html>
